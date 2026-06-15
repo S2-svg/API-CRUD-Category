@@ -11,4 +11,15 @@ class CategoryModel extends Model
     protected $casts = [
         'is_active' => 'boolean',
     ];
+    protected $appends = ['description'];
+
+    public function getDescriptionAttribute()
+    {
+        return $this->dec;
+    }
+
+    public function products()
+    {
+        return $this->hasMany(Product::class, 'category_id');
+    }
 }
